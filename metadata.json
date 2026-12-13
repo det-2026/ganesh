@@ -1,0 +1,8 @@
+{
+  "name": "Chintamani Ganesh Utsav offcial website ",
+  "description": "Official website for Chintamani Ganesh Utsav celebrations featuring HD photo darshan galleries, 20x24 in screen banner display, seva membership, and a protected admin control panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

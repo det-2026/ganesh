@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "PhotoItem": {
+      "title": "Photo Item",
+      "description": "Devotional photograph record for festival gallery",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200 },
+        "year": { "type": "number" },
+        "url": { "type": "string", "maxLength": 1000000 },
+        "caption": { "type": "string", "maxLength": 1000 },
+        "category": { "type": "string", "maxLength": 100 },
+        "aartiType": { "type": "string", "maxLength": 50 },
+        "views": { "type": "number" },
+        "likes": { "type": "number" },
+        "uploadedAt": { "type": "string", "maxLength": 100 },
+        "updatedAt": { "type": "string", "maxLength": 100 },
+        "isFeatured": { "type": "boolean" }
+      },
+      "required": ["title", "year", "url"]
+    },
+    "AartiBooking": {
+      "title": "Aarti Booking",
+      "description": "Darshan or Aarti registration record for devotees",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 150 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 150 },
+        "date": { "type": "string", "maxLength": 50 },
+        "timeSlot": { "type": "string", "maxLength": 50 },
+        "count": { "type": "number" },
+        "sevaType": { "type": "string", "maxLength": 100 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["confirmed", "pending", "cancelled"] }
+      },
+      "required": ["name", "phone", "date", "timeSlot", "count"]
+    },
+    "Membership": {
+      "title": "Seva Membership",
+      "description": "Devotee Seva Mandal membership registration",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "maxLength": 150 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 150 },
+        "address": { "type": "string", "maxLength": 500 },
+        "city": { "type": "string", "maxLength": 100 },
+        "sevaInterest": { "type": "string", "maxLength": 200 },
+        "photoUrl": { "type": "string", "maxLength": 2000 },
+        "joinedAt": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["active", "pending", "inactive"] },
+        "membershipId": { "type": "string", "maxLength": 100 }
+      },
+      "required": ["fullName", "phone", "joinedAt"]
+    },
+    "SettingsAdmin": {
+      "title": "Admin Password Settings",
+      "description": "Security settings document containing master dashboard passkey",
+      "type": "object",
+      "properties": {
+        "password": { "type": "string", "maxLength": 100 },
+        "updatedAt": { "type": "string", "maxLength": 100 },
+        "updatedBy": { "type": "string", "maxLength": 100 },
+        "note": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["password"]
+    },
+    "SettingsGeneral": {
+      "title": "General Festival Settings",
+      "description": "Configuration parameters for festival banners, notifications, and contact details",
+      "type": "object",
+      "properties": {
+        "festivalYear": { "type": "number" },
+        "logoImageUrl": { "type": "string", "maxLength": 1000000 },
+        "headerTitle": { "type": "string", "maxLength": 200 },
+        "headerSubtitle": { "type": "string", "maxLength": 300 },
+        "heroImageUrl": { "type": "string", "maxLength": 2000000 },
+        "heroTitleColor": { "type": "string", "maxLength": 100 },
+        "bannerImageUrl": { "type": "string", "maxLength": 2000 },
+        "bannerTitle": { "type": "string", "maxLength": 300 },
+        "bannerSubtitle": { "type": "string", "maxLength": 2000 },
+        "bannerLinkUrl": { "type": "string", "maxLength": 2000 },
+        "bannerScreenSize": { "type": "string", "maxLength": 100 },
+        "pandalAddress": { "type": "string", "maxLength": 500 },
+        "helplineNumber": { "type": "string", "maxLength": 100 },
+        "emailAddress": { "type": "string", "maxLength": 150 },
+        "whatsappNumber": { "type": "string", "maxLength": 50 },
+        "instagramUrl": { "type": "string", "maxLength": 500 },
+        "googleMapsUrl": { "type": "string", "maxLength": 1000 },
+        "announcementText": { "type": "string", "maxLength": 500 },
+        "notificationActive": { "type": "boolean" },
+        "notificationTitle": { "type": "string", "maxLength": 200 },
+        "notificationMessage": { "type": "string", "maxLength": 1000 },
+        "notificationType": { "type": "string", "maxLength": 50 },
+        "notificationTimestamp": { "type": "string", "maxLength": 100 },
+        "notificationSound": { "type": "boolean" },
+        "lastUpdated": { "type": "string", "maxLength": 100 }
+      }
+    }
+  },
+  "firestore": {
+    "/photos/{photoId}": {
+      "schema": "PhotoItem",
+      "description": "Collection of gallery photos displayed across festival years"
+    },
+    "/bookings/{bookingId}": {
+      "schema": "AartiBooking",
+      "description": "Devotee booking requests for special aarti and darshan"
+    },
+    "/memberships/{memberId}": {
+      "schema": "Membership",
+      "description": "Seva Mandal registered volunteer and devotee membership records"
+    },
+    "/settings/{settingId}": {
+      "schema": "SettingsGeneral",
+      "description": "Portal and admin settings documents (admin, general)"
+    }
+  }
+}

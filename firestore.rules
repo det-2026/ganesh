@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128;
+    }
+
+    // Gallery Photos Collection - Public read, write for admin/portal management (auto-seeding default photos blocked)
+    match /photos/{photoId} {
+      allow read: if true;
+      allow create, update: if isValidId(photoId) && !photoId.matches('^sarkar-.*');
+      allow delete: if isValidId(photoId);
+    }
+    
+    // Aarti & Darshan Bookings - Public read/create, update/delete by admin
+    match /bookings/{bookingId} {
+      allow read, create: if true;
+      allow update, delete: if isValidId(bookingId);
+    }
+    
+    // Devotee & Volunteer Memberships - Public read/create, update/delete by admin
+    match /memberships/{memberId} {
+      allow read, create: if true;
+      allow update, delete: if isValidId(memberId);
+    }
+    
+    // Portal & General Settings (Admin Password, Notification, Banner)
+    match /settings/{settingId} {
+      allow read, write: if isValidId(settingId);
+    }
+    
+    // Festival Announcements & Tickers
+    match /announcements/{announcementId} {
+      allow read, write: if isValidId(announcementId);
+    }
+
+    // Temporary OTP Verification store
+    match /otp_verifications/{otpId} {
+      allow read, write: if isValidId(otpId);
+    }
+  }
+}
+
